@@ -34,7 +34,13 @@
         }
         .lp-hero-visual{
             border-radius:1rem; border:1px solid rgba(0,0,0,.12);
-            background:#f6d98a; min-height:320px; overflow:hidden;
+            background:#fff; min-height:320px; overflow:hidden;
+            padding: 1rem;
+        }
+        .lp-hero-illustration{
+            width:100%;
+            height:auto;
+            display:block;
         }
         .lp-card{
             border:1px solid var(--lp-border);
@@ -74,20 +80,46 @@
 
         /* Bigger cards */
         .lp-card--feature{
-            padding:2rem;
-            border-radius:1.25rem;
-            min-height: 170px;
+            padding: 1.6rem 1.75rem;
+            border-radius: 1.25rem;
+            min-height: 140px;
         }
+        .lp-feature-head{
+            display:flex;
+            align-items:flex-start;
+            gap: 1rem;
+        }
+        .lp-feature-icon{
+            width:56px;
+            height:56px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            overflow:hidden;
+            box-shadow: 0 14px 26px rgba(17,17,17,.10);
+            display:block;
+        }
+        .lp-feature-text{
+            flex:1 1 auto;
+        }
+        .lp-feature-text h5{ margin: .15rem 0 .5rem; }
+        .lp-feature-text p{ margin:0; }
         .lp-card--pricing{
-            padding:2.25rem;
+            padding:1.75rem;
             border-radius:1.25rem;
-            min-height: 420px;
+            min-height: 360px;
+            text-align:center;
         }
         .lp-card--feature h5{ font-size:1.25rem; font-weight:800; }
         .lp-card--feature p{ font-size:1.02rem; }
         .lp-card--pricing h5{ font-size:1.35rem; font-weight:800; }
         .lp-cta-dark{ background:var(--lp-dark); border-color:transparent; color:#fff; }
         .lp-cta-outline{ background:rgba(255,255,255,.75); border-color:transparent; color:var(--lp-dark); }
+        .lp-plan-list{
+            list-style-position: inside;
+            padding:0;
+            margin: 0 0 1rem;
+            text-align:center;
+        }
         .lp-logo-strip span{
             display:inline-flex; align-items:center; justify-content:center;
             height:28px; padding:0 .75rem; border:1px dashed rgba(0,0,0,.25);
@@ -262,7 +294,11 @@
             <div class="col-lg-6">
                 <div class="lp-hero-card">
                     <div class="lp-hero-visual d-flex align-items-center justify-content-center">
-                        <span class="fw-bold" style="color:#111;">{{ __('ui.hero.visual_placeholder') }}</span>
+                        <img
+                            class="lp-hero-illustration"
+                            src="{{ asset('assets/accounting-system-illustration.svg') }}"
+                            alt="Accounting system illustration"
+                        >
                     </div>
                 </div>
             </div>
@@ -283,20 +319,35 @@
         <div class="row g-3">
             <div class="col-lg-4 col-md-6">
                 <div class="lp-card lp-card--feature">
-                    <h5 class="mb-2">{{ __('ui.features.card_1_title') }}</h5>
-                    <p class="lp-muted mb-0">{{ __('ui.features.card_1_desc') }}</p>
+                    <div class="lp-feature-head">
+                        <img class="lp-feature-icon" src="{{ asset('assets/step-1.svg') }}" alt="">
+                        <div class="lp-feature-text">
+                            <h5>{{ __('ui.features.card_1_title') }}</h5>
+                            <p class="lp-muted">{{ __('ui.features.card_1_desc') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="lp-card lp-card--feature">
-                    <h5 class="mb-2">{{ __('ui.features.card_2_title') }}</h5>
-                    <p class="lp-muted mb-0">{{ __('ui.features.card_2_desc') }}</p>
+                    <div class="lp-feature-head">
+                        <img class="lp-feature-icon" src="{{ asset('assets/step-2.svg') }}" alt="">
+                        <div class="lp-feature-text">
+                            <h5>{{ __('ui.features.card_2_title') }}</h5>
+                            <p class="lp-muted">{{ __('ui.features.card_2_desc') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="lp-card lp-card--feature">
-                    <h5 class="mb-2">{{ __('ui.features.card_3_title') }}</h5>
-                    <p class="lp-muted mb-0">{{ __('ui.features.card_3_desc') }}</p>
+                    <div class="lp-feature-head">
+                        <img class="lp-feature-icon" src="{{ asset('assets/step-5.svg') }}" alt="">
+                        <div class="lp-feature-text">
+                            <h5>{{ __('ui.features.card_3_title') }}</h5>
+                            <p class="lp-muted">{{ __('ui.features.card_3_desc') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -362,12 +413,12 @@
             <p class="lp-muted mb-0">{{ __('ui.pricing.subtitle') }}</p>
         </div>
 
-        <div class="row g-3 justify-content-center">
-            <div class="col-lg-4 col-md-6">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-4">
                 <div class="lp-card lp-card--pricing">
                     <h5 class="mb-2">{{ __('ui.pricing.starter') }}</h5>
                     <div class="mb-2" style="font-size:1.6rem;font-weight:800;">{{ __('ui.pricing.starter_price') }} <small class="text-muted" style="font-weight:600;font-size:.9rem;">{{ __('ui.pricing.per_month') }}</small></div>
-                    <ul class="lp-muted mb-3">
+                    <ul class="lp-muted lp-plan-list">
                         <li>{{ __('ui.pricing.starter_f1') }}</li>
                         <li>{{ __('ui.pricing.starter_f2') }}</li>
                         <li>{{ __('ui.pricing.starter_f3') }}</li>
@@ -375,11 +426,11 @@
                     <div class="d-grid"><a href="{{ route('pricing') }}#plans" class="btn lp-cta lp-cta-dark">{{ __('ui.pricing.start_now') }}</a></div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-4">
                 <div class="lp-card lp-card--pricing" style="border-color: var(--lp-yellow);">
                     <h5 class="mb-2">{{ __('ui.pricing.pro') }}</h5>
                     <div class="mb-2" style="font-size:1.6rem;font-weight:800;">{{ __('ui.pricing.pro_price') }} <small class="text-muted" style="font-weight:600;font-size:.9rem;">{{ __('ui.pricing.per_month') }}</small></div>
-                    <ul class="lp-muted mb-3">
+                    <ul class="lp-muted lp-plan-list">
                         <li>{{ __('ui.pricing.pro_f1') }}</li>
                         <li>{{ __('ui.pricing.pro_f2') }}</li>
                         <li>{{ __('ui.pricing.pro_f3') }}</li>
@@ -387,11 +438,11 @@
                     <div class="d-grid"><a href="{{ route('pricing') }}#plans" class="btn lp-cta lp-cta-dark">{{ __('ui.pricing.start_now') }}</a></div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-4">
                 <div class="lp-card lp-card--pricing">
                     <h5 class="mb-2">{{ __('ui.pricing.business') }}</h5>
                     <div class="mb-2" style="font-size:1.6rem;font-weight:800;">{{ __('ui.pricing.business_price') }} <small class="text-muted" style="font-weight:600;font-size:.9rem;">{{ __('ui.pricing.per_month') }}</small></div>
-                    <ul class="lp-muted mb-3">
+                    <ul class="lp-muted lp-plan-list">
                         <li>{{ __('ui.pricing.business_f1') }}</li>
                         <li>{{ __('ui.pricing.business_f2') }}</li>
                         <li>{{ __('ui.pricing.business_f3') }}</li>

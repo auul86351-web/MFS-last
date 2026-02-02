@@ -36,6 +36,9 @@
                 <input class="form-check-input" type="checkbox" name="remember" value="1" id="remember">
                 <label class="form-check-label" for="remember">{{ __('ui.auth.remember_me') }}</label>
             </div>
+            <a class="link-accent small" href="#" onclick="return false;" aria-disabled="true">
+                {{ __('ui.auth.forgot_password') }}
+            </a>
         </div>
 
         <div class="d-grid">
