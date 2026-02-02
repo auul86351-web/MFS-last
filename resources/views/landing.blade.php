@@ -53,6 +53,23 @@
         .lp-card:hover{ transform:none; box-shadow:none; border-color:var(--lp-border); }
         .lp-dark{ background:var(--lp-dark); color:#fff; }
         .lp-dark .lp-muted{ color:rgba(255,255,255,.75); }
+        .lp-solutions-visual{
+            min-height: 380px;
+            background: rgba(244,202,92,0.18);
+            border: 1px solid rgba(255,255,255,.12);
+            padding: 1.25rem;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        }
+        .lp-solutions-visual img{
+            width:100%;
+            height:auto;
+            max-height: 340px;
+            object-fit: contain;
+            display:block;
+        }
         /* Buttons (light) */
         .lp-cta{
             border-radius:999px;
@@ -398,7 +415,9 @@
             <div class="col-lg-6">
                 <div class="lp-card" style="border:0;background:rgba(255,255,255,0.06);">
                     {{-- Visual placeholder --}}
-                    <div class="rounded-4" style="min-height: 380px; background: rgba(244,202,92,0.18); border: 1px solid rgba(255,255,255,.12);"></div>
+                    <div class="rounded-4 lp-solutions-visual">
+                        <img src="{{ asset('assets/accounting-dashboard.svg') }}" alt="Accounting dashboard">
+                    </div>
                 </div>
             </div>
         </div>
