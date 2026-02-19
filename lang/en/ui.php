@@ -11,6 +11,9 @@ return [
         'toggle_ar' => 'العربي',
         'toggle_en' => 'English',
     ],
+    'common' => [
+        'currency' => '﷼',
+    ],
     'auth' => [
         'login' => 'Login',
         'register' => 'Register',
@@ -156,6 +159,31 @@ return [
         'cmp_inventory' => 'Inventory',
         'cmp_reports' => 'Reports',
         'cmp_multi_user' => 'Users & permissions',
+    ],
+    'dashboard' => [
+        'welcome' => 'Welcome :name to MFS',
+        'prod_month' => 'Your Prod Month Free Started',
+        'search_placeholder' => 'Search menu items...',
+        'sections' => [
+            'general' => 'General',
+            'accounting' => 'Accounting Essentials',
+        ],
+        'nav' => [
+            'dashboard' => 'Dashboard',
+            'sales_dashboard' => 'Sales Dashboard',
+            'sales' => 'Sales',
+            'purchase' => 'Purchase',
+            'products' => 'Products and IM',
+            'accounting' => 'Accounting',
+            'reports' => 'Reports',
+        ],
+        'footer' => [
+            'help' => 'Help',
+            'settings' => 'Settings',
+        ],
+        'welcome_desc' => "Welcome to the MFS Accounting Dashboard—your all-in-one hub for effortless financial management. Since this is your first visit, let's get you set up:",
+        'welcome_cta_desc' => 'Start by adding your company profile to personalize your workspace. When Qaema, you\'ll automate invoicing, track expenses in real time, and gain instant insights into your cash flow. Click "Get Started" below and unlock the full power of your dashboard!',
+        'get_started' => 'Get Started',
     ],
 ];
 

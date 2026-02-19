@@ -1,0 +1,25 @@
+<svg width="500" height="250" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background removed to be transparent -->
+  
+  <!-- Icon only (Text removed as per user request "شيل الحروف") -->
+  <g transform="translate(190,40)" fill="#FFD700">
+    <!-- House Roof -->
+    <polygon points="0,40 60,0 120,40" />
+
+    <!-- House Body -->
+    <rect x="15" y="40" width="90" height="110" rx="5"/>
+
+    <!-- Calculator Grid -->
+    <rect x="35" y="60" width="50" height="70" fill="white" stroke="#FFD700" stroke-width="3"/>
+
+    <!-- Buttons -->
+    <text x="45" y="85" font-size="20" fill="#FFD700">+</text>
+    <text x="75" y="85" font-size="20" fill="#FFD700">-</text>
+    <text x="45" y="115" font-size="20" fill="#FFD700">×</text>
+    <text x="75" y="115" font-size="20" fill="#FFD700">÷</text>
+
+    <!-- Extra Plus Circle -->
+    <circle cx="110" cy="120" r="15" stroke="#FFD700" stroke-width="3" fill="white"/>
+    <text x="103" y="126" font-size="20" fill="#FFD700">+</text>
+  </g>
+</svg>

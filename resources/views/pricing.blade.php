@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root{
@@ -15,14 +16,14 @@
             --lp-border:#e5e7eb;
             --lp-bg:#f7f7f8;
         }
-        body{ background:#fff; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+        body{ background:#fff; font-family: 'Tajawal', system-ui, -apple-system, sans-serif; }
         .lp-muted{ color:var(--lp-muted); }
 
         .lp-navbar{
             position: sticky;
             top: 0;
             z-index: 1035;
-            background: rgba(244,202,92,.82);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(17,17,17,.08);
         }

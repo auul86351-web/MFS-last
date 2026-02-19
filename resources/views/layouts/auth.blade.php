@@ -7,6 +7,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root{
@@ -20,7 +21,7 @@
         body{
             background: linear-gradient(180deg, rgba(246,217,138,.35), rgba(245,245,245,1) 55%);
             color: var(--mfs-text);
-            font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
         }
 
         .auth-shell{
@@ -33,7 +34,7 @@
             position: sticky;
             top: 0;
             z-index: 1035;
-            background: rgba(244,202,92,.82);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(17,17,17,.08);
         }
@@ -115,7 +116,6 @@
             padding: .85rem 1rem;
         }
 
-        /* Selects (keep room for the arrow in LTR/RTL) */
         .form-select{
             border-radius: .85rem;
             border-color: rgba(17,17,17,.14);
@@ -167,13 +167,28 @@
             box-shadow: 0 18px 45px rgba(17,17,17,.08);
         }
         .side-visual__inner{
-            padding: 1.5rem;
+            padding: 2.5rem;
             height:100%;
             display:flex;
-            align-items:flex-end;
-            justify-content:flex-start;
+            flex-direction: column;
+            align-items:center;
+            justify-content:center;
+            position: relative;
+        }
+        .side-logo{
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+        .side-welcome{
+            font-weight: 900;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
         }
         .side-visual__tag{
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
             display:inline-flex;
             align-items:center;
             gap:.5rem;
@@ -183,6 +198,15 @@
             color:#fff;
             font-weight:700;
             font-size:.92rem;
+        }
+        [dir="rtl"] .side-visual__tag{
+            right: auto;
+            left: 1.5rem;
+        }
+            color: var(--mfs-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 400px;
         }
 
         .auth-footer{
@@ -220,6 +244,12 @@
                 <div class="col-lg-6 order-2 order-lg-1">
                     <div class="side-visual h-100">
                         <div class="side-visual__inner">
+                            <div class="text-center mb-5">
+                                <img src="{{ asset('assets/logo.svg') }}" alt="Logo" class="side-logo mb-4">
+                                <h2 class="side-welcome mb-3 text-dark">{{ config('app.name', 'MFS') }}</h2>
+                                <p class="side-text mx-auto">{{ __('ui.hero.desc') }}</p>
+                            </div>
+                            
                             <span class="side-visual__tag">
                                 <i class="ti ti-shield-check"></i>
                                 <span>{{ __('ui.hero.badge') }}</span>

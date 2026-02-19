@@ -5,9 +5,26 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 
 Route::get('/', function () {
-    // Landing page (inspired layout, not copied)
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
     return view('landing');
 });
+
+Route::get('/dashboard', function () {
+    app()->setLocale('en');
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+Route::get('/sales-dashboard', function () {
+    app()->setLocale('en');
+    return view('sales_dashboard');
+})->middleware(['auth'])->name('sales.dashboard');
+
+Route::get('/purchase-dashboard', function () {
+    app()->setLocale('en');
+    return view('purchase_dashboard');
+})->middleware(['auth'])->name('purchase.dashboard');
 
 // Pricing / plans page
 Route::get('/pricing', function () {
